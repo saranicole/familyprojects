@@ -12,7 +12,7 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta name="theme-color" content="#2E4A3B">
   <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
-  <link rel="preload" href="{{ "fonts/fraunces.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/lora.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ with resources.Get "css/site.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
   {{ end }}
