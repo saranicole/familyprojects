@@ -1,0 +1,52 @@
+baseURL = "https://jerristreeter.com/"
+locale = "en-US"
+title = "Home-Stay Pet Care"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term", "RSS"]
+
+[params]
+  owner = "Jerri Streeter"
+  tagline = "While you're away they relax and play!"
+  description = "Kennel-free, in-home dog boarding with Jerri Streeter in Rehoboth, Massachusetts. A quiet, forested retreat 10 minutes from Providence, RI."
+  phone = "808-345-5070"
+  phoneLink = "+18083455070"
+  street = "24 Willard Avenue"
+  town = "Rehoboth, MA 02769"
+  mapLink = "https://maps.google.com/maps?q=24+Willard+Avenue+Rehoboth+MA+02769"
+  # Contact form: the Cloudflare Worker in /worker answers at this path on the same domain.
+  contactEndpoint = "/api/contact"
+  # Cloudflare Turnstile site key (public). Replace after creating the widget in Cloudflare.
+  turnstileSiteKey = "1x00000000000000000000AA"
+
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "Stay Plans"
+    pageRef = "/plans"
+    weight = 20
+  [[menus.main]]
+    name = "Pricing & Terms"
+    pageRef = "/pricing"
+    weight = 30
+  [[menus.main]]
+    name = "How to Book"
+    pageRef = "/how-to-book"
+    weight = 40
+  [[menus.main]]
+    name = "Kind Words"
+    pageRef = "/kind-words"
+    weight = 50
+  [[menus.main]]
+    name = "Photos"
+    pageRef = "/photos"
+    weight = 60
+  [[menus.main]]
+    name = "Contact"
+    pageRef = "/contact"
+    weight = 70
+
+[markup.goldmark.renderer]
+  unsafe = true

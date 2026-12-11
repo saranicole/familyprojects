@@ -1,0 +1,7 @@
+<figure class="testimonial">
+  {{ with .Get "photo" }}<div class="testimonial-photo">{{ partial "img.html" (dict "src" . "alt" ($.Get "caption" | default "A happy Home-Stay guest")) }}{{ with $.Get "caption" }}<span class="testimonial-caption">{{ . }}</span>{{ end }}</div>{{ end }}
+  <div class="testimonial-body">
+    <blockquote>{{ .Inner | markdownify }}</blockquote>
+    <figcaption>{{ .Get "name" }}</figcaption>
+  </div>
+</figure>

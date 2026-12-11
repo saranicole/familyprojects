@@ -1,0 +1,59 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">Home-Stay Pet Care for New England</p>
+      <h1>A quiet, forested retreat for your dog while you're away</h1>
+      <p class="lede">No kennels, ever. Just a fenced grassy yard, walks through the woods, two acres of pasture, and the personal care of {{ site.Params.owner }}.</p>
+      <div class="hero-actions">
+        <a class="btn" href="{{ "plans/" | relURL }}">Explore stay plans</a>
+        <a class="btn btn-ghost" href="tel:{{ site.Params.phoneLink }}">Call or text {{ site.Params.phone }}</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      {{ partial "img.html" (dict "src" .Params.heroImage "alt" .Params.heroAlt) }}
+      <figcaption>{{ .Params.heroCaption }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="trust">
+  <div class="wrap trust-grid">
+    <div><strong>No kennels</strong><span>Indoor rest, outdoor play</span></div>
+    <div><strong>Fenced half-acre yard</strong><span>On a quiet cul-de-sac</span></div>
+    <div><strong>Forest &amp; pasture walks</strong><span>Plus two acres to stroll</span></div>
+    <div><strong>Organic food</strong><span>24-hour access for boarders</span></div>
+  </div>
+</section>
+
+<section class="wrap section intro prose">
+  {{ .Content }}
+</section>
+
+<section class="section tint">
+  <div class="wrap">
+    <h2 class="section-title">Choose your pet's stay</h2>
+    {{ partial "plan-cards.html" . }}
+  </div>
+</section>
+
+<section class="wrap section meet">
+  <figure class="meet-photo">{{ partial "img.html" (dict "src" "forest-walk.jpg" "alt" "Jerri walking a dog in the forest") }}</figure>
+  <div class="prose">
+    <p class="eyebrow">Meet your host</p>
+    <h2>Ms. Jerri Streeter</h2>
+    <p>Meet Ms. Jerri Streeter, owner of an organic farm with thirty-five years' experience managing the needs of a variety of animals, from thoroughbred horses to pot-bellied pigs to cats, canines, and cockatiels.</p>
+    <p>Located in Rehoboth, MA, 10 minutes from Providence, RI, and just five minutes off Exit 5 (MA) on Interstate 195.</p>
+    <p><a href="{{ "how-to-book/" | relURL }}">How to book a stay →</a></p>
+  </div>
+</section>
+
+<section class="section tint">
+  <div class="wrap narrow">
+    <figure class="quote-feature">
+      <blockquote>“He always knows when we make the turn onto Willard Ave. He gets so excited he can't wait to get out and start his visit!! Thanks for the great care!”</blockquote>
+      <figcaption>Deb &amp; Don · <a href="{{ "kind-words/" | relURL }}">More kind words</a></figcaption>
+    </figure>
+  </div>
+</section>
+{{ end }}

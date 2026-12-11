@@ -1,0 +1,63 @@
+{{ define "head" }}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{{ end }}
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap narrow">
+    <h1>{{ .Title }}</h1>
+    <p class="lede">{{ .Description }}</p>
+  </div>
+</section>
+<section class="wrap contact-grid">
+  <div class="prose">
+    {{ .Content }}
+    <div class="contact-card">
+      <p><strong>Phone or text</strong><br><a href="tel:{{ site.Params.phoneLink }}">{{ site.Params.phone }}</a></p>
+      <p><strong>Home-Stay</strong><br>{{ site.Params.street }}<br>{{ site.Params.town }}<br><a href="{{ site.Params.mapLink }}" rel="noopener">Open in Google Maps</a></p>
+      <p>10 minutes from Providence, RI, and just five minutes off Exit 5 (MA) on Interstate 195.</p>
+    </div>
+  </div>
+  <form class="contact-form" id="contact-form" method="post" action="{{ site.Params.contactEndpoint }}">
+    <label>Your name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
+    <div class="form-row">
+      <label>Dog's name<input name="dog"></label>
+      <label>Plan
+        <select name="plan">
+          <option>Not sure yet</option><option>Single overnight</option><option>Quik-Stay</option><option>Leisure-Stay</option><option>Club Baron</option>
+        </select>
+      </label>
+    </div>
+    <label>Preferred dates<input name="dates" placeholder="e.g. June 3 to June 8"></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="cf-turnstile" data-sitekey="{{ site.Params.turnstileSiteKey }}" data-theme="light"></div>
+    <button class="btn" type="submit">Send message</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  var status = form.querySelector('.form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button');
+    btn.disabled = true; status.className = 'form-status'; status.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.d.error || 'Something went wrong.');
+        form.reset(); status.className = 'form-status ok';
+        status.textContent = 'Thank you! Your message is on its way to Jerri.';
+        if (window.turnstile) turnstile.reset();
+      })
+      .catch(function (err) {
+        status.className = 'form-status err';
+        status.textContent = err.message + ' You can always call or text {{ site.Params.phone }}.';
+        if (window.turnstile) turnstile.reset();
+      })
+      .finally(function () { btn.disabled = false; });
+  });
+})();
+</script>
+{{ end }}

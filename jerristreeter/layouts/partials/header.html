@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="topbar">
+    <div class="wrap">
+      <span>Kennel-free dog boarding in Rehoboth, MA</span>
+      <a href="tel:{{ site.Params.phoneLink }}">Call or text Jerri: <strong>{{ site.Params.phone }}</strong></a>
+    </div>
+  </div>
+  <div class="wrap nav-row">
+    <a class="brand" href="{{ "/" | relURL }}">
+      {{ partial "paw.html" . }}
+      <span class="brand-text"><span class="brand-name">{{ site.Title }}</span><span class="brand-sub">with {{ site.Params.owner }}</span></span>
+    </a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open menu">
+    <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+      {{ $current := . }}
+      {{ range site.Menus.main }}
+        {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+        {{ with .Page }}{{ if and (not $active) (ne .RelPermalink "/") }}{{ $active = $current.IsDescendant . }}{{ end }}{{ end }}
+        <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}{{ if eq .Name "Contact" }} class="btn btn-small"{{ end }}>{{ .Name }}</a></li>
+      {{ end }}
+      </ul>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap narrow">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.intro }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</section>
+<section class="wrap section">
+  {{ partial "plan-cards.html" . }}
+  <p class="center"><a class="btn" href="{{ "pricing/" | relURL }}">Compare pricing and terms</a></p>
+</section>
+{{ end }}

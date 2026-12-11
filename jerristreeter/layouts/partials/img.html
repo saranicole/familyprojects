@@ -1,0 +1,7 @@
+{{/* Renders a photo from static/images, or a warm placeholder if the file has not been fetched yet. */}}
+{{ $src := .src }}
+{{ if fileExists (printf "static/images/%s" $src) }}
+  <img src="{{ printf "images/%s" $src | relURL }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+{{ else }}
+  <div class="img-placeholder" role="img" aria-label="{{ .alt }}">{{ partial "paw.html" . }}</div>
+{{ end }}

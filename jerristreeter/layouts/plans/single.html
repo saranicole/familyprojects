@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="wrap narrow">
+    <p class="eyebrow"><a href="{{ "plans/" | relURL }}">Stay Plans</a></p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="lede">{{ . }}</p>{{ end }}
+    {{ with .Params.price }}<p class="price-pill">{{ . }}</p>{{ end }}
+  </div>
+</section>
+<article class="wrap narrow prose">
+  {{ if not (findRE "photo" .RawContent) }}{{ with .Params.image }}{{ partial "img.html" (dict "src" . "alt" $.Params.imageAlt) | printf "<figure class=\"photo\">%s</figure>" | safeHTML }}{{ end }}{{ end }}
+  {{ .Content }}
+  <div class="plan-cta">
+    <p>To sign up your pet, call or text Jerri at <a href="tel:{{ site.Params.phoneLink }}">{{ site.Params.phone }}</a>.</p>
+    <a class="btn" href="{{ "pricing/" | relURL }}">See pricing and terms</a>
+  </div>
+  {{ with .Parent }}
+  <nav class="plan-siblings" aria-label="Other plans">
+    {{ range .Pages.ByWeight }}{{ if ne .RelPermalink $.RelPermalink }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}{{ end }}
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

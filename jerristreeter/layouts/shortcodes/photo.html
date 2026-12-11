@@ -1,0 +1,4 @@
+<figure class="photo{{ with .Get "class" }} {{ . }}{{ end }}">
+  {{ partial "img.html" (dict "src" (.Get "src") "alt" (.Get "alt")) }}
+  {{ with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

@@ -1,0 +1,31 @@
+<section class="cta-band">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>Ready to plan your pet's stay?</h2>
+      <p>Call or text Jerri to introduce yourself and share your preferred dates. She will respond quickly.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light" href="tel:{{ site.Params.phoneLink }}">{{ site.Params.phone }}</a>
+      <a class="btn btn-outline-light" href="{{ "contact/" | relURL }}">Send a message</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand">{{ partial "paw.html" . }} {{ site.Title }}</p>
+      <p class="tagline"><em>{{ site.Params.tagline }}</em></p>
+    </div>
+    <div>
+      <h3>Visit</h3>
+      <p>{{ site.Params.street }}<br>{{ site.Params.town }}</p>
+      <p><a href="{{ site.Params.mapLink }}" rel="noopener">Get directions</a></p>
+    </div>
+    <div>
+      <h3>Reach Jerri</h3>
+      <p><a href="tel:{{ site.Params.phoneLink }}">{{ site.Params.phone }}</a> (call or text)</p>
+      <p>10 minutes from Providence, RI, and five minutes off Exit 5 on I-195.</p>
+    </div>
+  </div>
+  <div class="wrap footer-base">© {{ now.Year }} {{ site.Params.owner }} · {{ site.Title }}</div>
+</footer>

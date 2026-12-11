@@ -1,0 +1,13 @@
+<div class="plan-cards">
+{{ range (site.GetPage "/plans").Pages.ByWeight }}
+  <a class="plan-card" href="{{ .RelPermalink }}">
+    <div class="plan-card-img">{{ partial "img.html" (dict "src" .Params.image "alt" .Params.imageAlt) }}</div>
+    <div class="plan-card-body">
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Params.summary }}</p>
+      <p class="plan-card-price">{{ .Params.price }}</p>
+      <span class="plan-card-link">Learn more →</span>
+    </div>
+  </a>
+{{ end }}
+</div>
