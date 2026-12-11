@@ -1,0 +1,5 @@
+{{- /* Make root-relative links in Markdown (e.g. /pricing/) respect baseURL, so the site also works under a /repo/ preview path. */ -}}
+{{- $u := .Destination -}}
+{{- if and (hasPrefix $u "/") (not (hasPrefix $u "//")) -}}{{- $u = relURL (strings.TrimPrefix "/" $u) -}}{{- end -}}
+<a href="{{ $u | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if strings.HasPrefix $u "http" }} rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}

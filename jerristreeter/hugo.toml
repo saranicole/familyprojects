@@ -14,7 +14,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   town = "Rehoboth, MA 02769"
   mapLink = "https://maps.google.com/maps?q=24+Willard+Avenue+Rehoboth+MA+02769"
   # Contact form: the Cloudflare Worker in /worker answers at this path on the same domain.
-  contactEndpoint = "/api/contact"
+  contactEndpoint = "api/contact"
   # Cloudflare Turnstile site key (public). Replace after creating the widget in Cloudflare.
   turnstileSiteKey = "1x00000000000000000000AA"
 

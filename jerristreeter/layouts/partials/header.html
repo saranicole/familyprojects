@@ -6,7 +6,7 @@
     </div>
   </div>
   <div class="wrap nav-row">
-    <a class="brand" href="{{ "/" | relURL }}">
+    <a class="brand" href="{{ site.Home.RelPermalink }}">
       {{ partial "paw.html" . }}
       <span class="brand-text"><span class="brand-name">{{ site.Title }}</span><span class="brand-sub">with {{ site.Params.owner }}</span></span>
     </a>
@@ -16,8 +16,8 @@
       <ul>
       {{ $current := . }}
       {{ range site.Menus.main }}
-        {{ $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
-        {{ with .Page }}{{ if and (not $active) (ne .RelPermalink "/") }}{{ $active = $current.IsDescendant . }}{{ end }}{{ end }}
+        {{ $active := $current.IsMenuCurrent "main" . }}
+        {{ with .Page }}{{ if and (not $active) (not .IsHome) }}{{ $active = $current.IsDescendant . }}{{ end }}{{ end }}
         <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}{{ if eq .Name "Contact" }} class="btn btn-small"{{ end }}>{{ .Name }}</a></li>
       {{ end }}
       </ul>
