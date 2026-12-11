@@ -4,7 +4,9 @@ description: "Rates for overnight stays, Quik-Stay, Leisure-Stay and Club Baron,
 aliases: ["/home-stay-overnight-pets-rehoboth-ma/"]
 ---
 
-Any pet spending the night at 24 Willard Avenue, Rehoboth, MA, is required to have signed boarding documents included with payment at the ***beginning*** of each stay.
+Any pet spending the night at 24 Willard Avenue, Rehoboth, MA, is required to have signed boarding documents included with payment at the ***beginning*** of each stay. Print the forms below, or fill them out on your first visit.
+
+{{< forms >}}
 
 ## Rates
 

@@ -12,12 +12,9 @@ If you would like to have your pet visit periodically you may find our specialty
 
 ## Your boarding forms
 
-When you bring your pet you need to have the appropriate forms with your check. Most owners prefer completing the forms on site with their first visit, but you can also print them and bring them with you. These are the forms you will need:
+When you bring your pet you need to have the appropriate forms with your check. Most owners prefer completing the forms on site with their first visit, but you can also print them and bring them with you. These are the forms you will need. Club Baron guests also need the Club Baron forms.
 
-- [Waiver](/forms/waiver.pdf)
-- [Pet Boarding Agreement](/forms/pet-boarding-agreement.pdf)
-- [Client Information Sheet](/forms/client-information-sheet.pdf)
-- **Club Baron requests:** [Club Baron Forms](/forms/club-baron-forms.pdf)
+{{< forms >}}
 
 You may want to print two so that you have a copy. Then simply fill out and sign the forms you need to bring. These forms can also be mailed to: 24 Willard Ave, Rehoboth, MA 02769.
 

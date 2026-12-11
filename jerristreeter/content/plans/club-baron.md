@@ -20,4 +20,4 @@ Warmer seasons include trips to the doggie ice cream barn for a cool treat from 
 
 Club Baron Plans are fully paid **two months in advance** with any extra days already added into the dates. All charges for our luxury activities are folded into the Club costs. So if you are already planning your next year's vacation, plan your pet's vacation, too. Bring them to Home-Stay!
 
-You can view the required forms here: [Club Baron Forms](/forms/club-baron-forms.pdf).
+You can view and print the required forms here: [Club Baron Forms (PDF)](/forms/club-baron-forms.pdf).

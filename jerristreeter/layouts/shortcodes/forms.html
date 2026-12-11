@@ -1,0 +1,18 @@
+{{- $forms := slice
+  (dict "file" "waiver.pdf" "name" "Waiver" "note" "1 page · everyone")
+  (dict "file" "pet-boarding-agreement.pdf" "name" "Pet Boarding Agreement" "note" "2 pages · everyone")
+  (dict "file" "client-information-sheet.pdf" "name" "Client Information Sheet" "note" "1 page · everyone")
+  (dict "file" "club-baron-forms.pdf" "name" "Club Baron Forms" "note" "4 pages · Club Baron only")
+  (dict "file" "directions.pdf" "name" "Directions to Home-Stay" "note" "1 page")
+-}}
+<div class="forms">
+{{- range $forms }}
+  {{- if fileExists (printf "static/forms/%s" .file) }}
+  <a class="form-tile" href="{{ printf "forms/%s" .file | relURL }}" download>
+    <span class="form-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 12v6"/><path d="m9 15 3 3 3-3"/></svg></span>
+    <span class="form-text"><strong>{{ .name }}</strong><span>{{ .note }}</span></span>
+    <span class="form-dl">Download PDF</span>
+  </a>
+  {{- end }}
+{{- end }}
+</div>

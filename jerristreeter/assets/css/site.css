@@ -191,3 +191,22 @@ h3{font-size:1.3rem;margin:1.2em 0 .4em}
 .footer-brand .paw{width:32px;height:32px;color:var(--honey)}
 .footer-base{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.2rem;font-size:.85rem;opacity:.75}
 @media (max-width:760px){.footer-grid{grid-template-columns:1fr}}
+
+/* Clickable rate cards */
+.rate-card.is-link{transition:transform .2s,box-shadow .2s}
+.rate-card.is-link h3 a{text-decoration:none}
+.rate-card.is-link h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--radius)}
+.rate-card.is-link:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.rate-card.is-link:hover h3 a{color:var(--honey-dark)}
+.rate-card .rate-more{font-weight:700;color:var(--honey-dark);margin-top:.8rem}
+
+/* Downloadable forms */
+.forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem;margin:1.2rem 0 2rem}
+.form-tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:.9rem;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s}
+.form-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--honey);color:var(--ink)}
+.form-icon{grid-row:span 2;width:2.6rem;height:2.6rem;border-radius:10px;background:var(--sage);color:var(--forest);display:flex;align-items:center;justify-content:center}
+.form-icon svg{width:1.5rem;height:1.5rem}
+.form-text{display:flex;flex-direction:column;line-height:1.35}
+.form-text strong{color:var(--forest-dark)}
+.form-text span{font-size:.85rem;color:var(--muted)}
+.form-dl{font-size:.85rem;font-weight:700;color:var(--honey-dark)}
